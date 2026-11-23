@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicializar películas')}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <h1 th:text="${mensaje}">Datos inicializados</h1>
+    <p>Total de películas: <strong th:text="${totalPeliculas}">0</strong></p>
+    <ul>
+        <li th:each="pelicula, estado : ${peliculas}">
+            <a th:href="@{/pelicula/{id}(id=${estado.index})}" th:text="${pelicula.titulo}">Película</a>
+        </li>
+    </ul>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

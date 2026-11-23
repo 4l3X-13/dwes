@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Episodios')}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <h1>Episodios</h1>
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+            <tr><th>Código</th><th>Nombre</th><th>Fecha de emisión</th><th>Personajes</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="episode : ${episodes}">
+                <td th:text="${episode.episodeCode}">S01E01</td>
+                <td><a th:href="@{/episodes/{id}(id=${episode.id})}" th:text="${episode.name}">Nombre</a></td>
+                <td th:text="${episode.airDate}">Fecha</td>
+                <td th:text="${episode.characters.size()}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

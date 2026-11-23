@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Películas')}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <h1>Listado de películas</h1>
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+            <tr>
+                <th>Portada</th>
+                <th>Título</th>
+                <th>Género</th>
+                <th>Puntuación</th>
+                <th>Fecha de estreno</th>
+                <th>IMDB</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pelicula, estado : ${peliculas}">
+                <td><img class="portada" th:src="${pelicula.urlPortada}" th:alt="${pelicula.titulo}"></td>
+                <td><a th:href="@{/pelicula/{id}(id=${estado.index})}" th:text="${pelicula.titulo}">Título</a></td>
+                <td th:text="${pelicula.genero}">Género</td>
+                <td th:text="${pelicula.puntuacion}">8.5</td>
+                <td th:text="${pelicula.fechaEstreno}">2000-01-01</td>
+                <td><a th:href="${pelicula.url}" target="_blank" rel="noopener">Ver en IMDB</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

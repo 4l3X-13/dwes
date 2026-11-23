@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${editing} ? 'Editar localización' : 'Crear localización')}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <h1 th:text="${editing} ? 'Editar localización' : 'Crear localización'">Localización</h1>
+    <form class="formulario" th:action="${editing} ? @{/locations/edit/{id}(id=${location.id})} : @{/locations/create}"
+          th:object="${location}" method="post">
+        <label for="name">Nombre</label>
+        <input id="name" type="text" th:field="*{name}">
+        <small class="error" th:errors="*{name}"></small>
+
+        <label for="type">Tipo</label>
+        <input id="type" type="text" th:field="*{type}">
+
+        <label for="dimension">Dimensión</label>
+        <input id="dimension" type="text" th:field="*{dimension}">
+
+        <fieldset>
+            <legend>Personajes de esta localización</legend>
+            <label class="opcion" th:each="character : ${characters}">
+                <input type="checkbox" th:field="*{characterIds}" th:value="${character.id}">
+                <span th:text="${character.name}">Personaje</span>
+            </label>
+        </fieldset>
+        <small class="error" th:errors="*{characterIds}"></small>
+
+        <div class="acciones-form">
+            <button class="boton" type="submit" th:text="${editing} ? 'Guardar cambios' : 'Crear localización'">Guardar</button>
+            <a class="boton secundario" th:href="@{/locations}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

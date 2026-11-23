@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="menu">
+    <nav class="menu">
+        <a class="marca" th:href="@{/}">Rick y Morty</a>
+        <a th:href="@{/characters}">Personajes</a>
+        <a th:href="@{/locations}">Localizaciones</a>
+        <a th:href="@{/episodes}">Episodios</a>
+        <a th:href="@{/peliculas}">Películas</a>
+    </nav>
+</header>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${location.name})}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <a class="boton secundario" th:href="@{/locations}">Volver a localizaciones</a>
+    <section class="detalle">
+        <div>
+            <h1 th:text="${location.name}">Nombre</h1>
+            <p><strong>Tipo:</strong> <span th:text="${location.type}"></span></p>
+            <p><strong>Dimensión:</strong> <span th:text="${location.dimension}"></span></p>
+            <h2>Personajes</h2>
+            <ul>
+                <li th:each="character : ${location.characters}">
+                    <a th:href="@{/characters/{id}(id=${character.id})}" th:text="${character.name}">Personaje</a>
+                </li>
+                <li th:if="${#lists.isEmpty(location.characters)}">No hay personajes en esta localización.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

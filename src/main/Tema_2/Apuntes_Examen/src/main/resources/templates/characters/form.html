@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${editing} ? 'Editar personaje' : 'Crear personaje')}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <h1 th:text="${editing} ? 'Editar personaje' : 'Crear personaje'">Personaje</h1>
+    <form class="formulario" th:action="${editing} ? @{/characters/edit/{id}(id=${character.id})} : @{/characters/create}"
+          th:object="${character}" method="post">
+        <label for="name">Nombre</label>
+        <input id="name" type="text" th:field="*{name}">
+        <small class="error" th:errors="*{name}"></small>
+
+        <label for="status">Estado</label>
+        <input id="status" type="text" th:field="*{status}" placeholder="Alive, Dead, unknown">
+        <small class="error" th:errors="*{status}"></small>
+
+        <label for="species">Especie</label>
+        <input id="species" type="text" th:field="*{species}">
+        <small class="error" th:errors="*{species}"></small>
+
+        <label for="type">Tipo</label>
+        <input id="type" type="text" th:field="*{type}">
+        <small class="error" th:errors="*{type}"></small>
+
+        <label for="gender">Género</label>
+        <select id="gender" th:field="*{gender}">
+            <option value="">Selecciona un género</option>
+            <option th:each="gender : ${genders}" th:value="${gender}" th:text="${gender}"></option>
+        </select>
+        <small class="error" th:errors="*{gender}"></small>
+
+        <label for="weight">Peso</label>
+        <input id="weight" type="number" step="any" th:field="*{weight}">
+        <small class="error" th:errors="*{weight}"></small>
+
+        <label for="height">Altura</label>
+        <input id="height" type="number" step="any" th:field="*{height}">
+        <small class="error" th:errors="*{height}"></small>
+
+        <label for="image">URL de la imagen</label>
+        <input id="image" type="url" th:field="*{image}">
+
+        <label for="locationId">Localización</label>
+        <select id="locationId" th:field="*{locationId}">
+            <option value="">Selecciona una localización</option>
+            <option th:each="location : ${locations}" th:value="${location.id}" th:text="${location.name}"></option>
+        </select>
+        <small class="error" th:errors="*{locationId}"></small>
+
+        <fieldset>
+            <legend>Episodios (selecciona uno o más)</legend>
+            <label class="opcion" th:each="episode : ${episodes}">
+                <input type="checkbox" th:field="*{episodeIds}" th:value="${episode.id}">
+                <span th:text="${episode.episodeCode + ' - ' + episode.name}">Episodio</span>
+            </label>
+        </fieldset>
+        <small class="error" th:errors="*{episodeIds}"></small>
+
+        <div class="acciones-form">
+            <button class="boton" type="submit" th:text="${editing} ? 'Guardar cambios' : 'Crear personaje'">Guardar</button>
+            <a class="boton secundario" th:href="@{/characters}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

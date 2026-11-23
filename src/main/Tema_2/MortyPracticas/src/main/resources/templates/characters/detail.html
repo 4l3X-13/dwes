@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${character.name})}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <a class="boton secundario" th:href="@{/characters}">Volver a personajes</a>
+    <section class="detalle">
+        <img class="avatar-grande" th:if="${!#strings.isEmpty(character.image)}"
+             th:src="${character.image}" th:alt="${character.name}">
+        <div>
+            <h1 th:text="${character.name}">Nombre</h1>
+            <p><strong>Estado:</strong> <span th:text="${character.status}"></span></p>
+            <p><strong>Especie:</strong> <span th:text="${character.species}"></span></p>
+            <p><strong>Tipo:</strong> <span th:text="${character.type}"></span></p>
+            <p><strong>Género:</strong> <span th:text="${character.gender}"></span></p>
+            <p><strong>Peso:</strong> <span th:text="${character.weight}"></span></p>
+            <p><strong>Altura:</strong> <span th:text="${character.height}"></span></p>
+            <p><strong>Localización:</strong>
+                <span th:text="${character.location != null ? character.location.name : 'Sin localización'}"></span>
+            </p>
+            <p><strong>Episodios:</strong></p>
+            <ul>
+                <li th:each="episode : ${character.episodes}" th:text="${episode.episodeCode + ' - ' + episode.name}"></li>
+            </ul>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

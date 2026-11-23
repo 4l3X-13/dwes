@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pelicula.titulo})}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <a class="boton secundario" th:href="@{/peliculas}">Volver a películas</a>
+    <section class="detalle-pelicula" th:classappend="${pelicula.clasica} ? 'clasica' : 'moderna'">
+        <img class="portada-grande" th:src="${pelicula.urlPortada}" th:alt="${pelicula.titulo}">
+        <div>
+            <h1 th:text="${pelicula.titulo}">Título</h1>
+            <p><strong>Posición:</strong> <span th:text="${posicion}">0</span></p>
+            <p><strong>Género:</strong> <span th:text="${pelicula.genero}">Género</span></p>
+            <p><strong>Puntuación:</strong> <span th:text="${pelicula.puntuacion}">8.5</span> / 10</p>
+            <p><strong>Fecha de estreno:</strong> <span th:text="${pelicula.fechaEstreno}">2000-01-01</span></p>
+            <a class="boton" th:href="${pelicula.url}" target="_blank" rel="noopener">Ver en IMDB</a>
+            <p th:if="${pelicula.clasica}" class="aviso clasico">Esta película es un clásico (anterior al año 2000).</p>
+            <p th:unless="${pelicula.clasica}" class="aviso moderna">Esta película es moderna (año 2000 o posterior).</p>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

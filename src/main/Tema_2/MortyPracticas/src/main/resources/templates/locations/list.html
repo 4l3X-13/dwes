@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Localizaciones')}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <div class="titulo-pagina">
+        <h1>Localizaciones</h1>
+        <a class="boton" th:href="@{/locations/create}">Crear localización</a>
+    </div>
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th>Dimensión</th>
+                <th>Personajes</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="location : ${locations}">
+                <td th:text="${location.name}">Nombre</td>
+                <td th:text="${location.type}">Tipo</td>
+                <td th:text="${location.dimension}">Dimensión</td>
+                <td th:text="${location.characters.size()}">0</td>
+                <td class="acciones">
+                    <a th:href="@{/locations/{id}(id=${location.id})}">Ver</a>
+                    <a th:href="@{/locations/edit/{id}(id=${location.id})}">Editar</a>
+                    <a th:href="@{/locations/delete/{id}(id=${location.id})}"
+                       onclick="return confirm('¿Quieres borrar esta localización?')">Borrar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

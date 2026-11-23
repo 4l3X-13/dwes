@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <h1>Aplicación de Rick y Morty</h1>
+    <p>Prácticas de formularios, fragments, validación y búsqueda con Spring y Thymeleaf.</p>
+    <section class="tarjetas">
+        <a class="tarjeta" th:href="@{/src/main/Tema_2/MortyPracticas/src/main/resources/templates/characters}">
+            <h2>Personajes</h2>
+            <p><span th:text="${characterCount}">0</span> personajes</p>
+        </a>
+        <a class="tarjeta" th:href="@{/src/main/Tema_2/MortyPracticas/src/main/resources/templates/locations}">
+            <h2>Localizaciones</h2>
+            <p><span th:text="${locationCount}">0</span> localizaciones</p>
+        </a>
+        <a class="tarjeta" th:href="@{/src/main/Tema_2/MortyPracticas/src/main/resources/templates/episodes}">
+            <h2>Episodios</h2>
+            <p><span th:text="${episodeCount}">0</span> episodios</p>
+        </a>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

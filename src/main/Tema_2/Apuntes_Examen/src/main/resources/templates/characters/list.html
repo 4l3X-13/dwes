@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Personajes')}"></head>
+<body>
+<header th:replace="~{fragments/menu :: menu}"></header>
+<main>
+    <div class="titulo-pagina">
+        <h1>Personajes</h1>
+        <a class="boton" th:href="@{/characters/create}">Crear personaje</a>
+    </div>
+
+    <form class="busqueda" th:action="@{/characters}" th:object="${search}" method="post">
+        <div>
+            <label for="name">Nombre del personaje</label>
+            <input id="name" type="text" th:field="*{name}" placeholder="Ej.: Rick">
+        </div>
+        <div>
+            <label for="locationName">Nombre de la localización</label>
+            <input id="locationName" type="text" th:field="*{locationName}" placeholder="Ej.: Earth">
+        </div>
+        <button class="boton" type="submit">Buscar</button>
+        <a class="boton secundario" th:href="@{/characters}">Limpiar</a>
+    </form>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th>Especie</th>
+                <th>Localización</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="character : ${characters}">
+                <td>
+                    <img class="avatar" th:if="${!#strings.isEmpty(character.image)}"
+                         th:src="${character.image}" th:alt="${character.name}">
+                </td>
+                <td th:text="${character.name}">Nombre</td>
+                <td th:text="${character.status}">Estado</td>
+                <td th:text="${character.species}">Especie</td>
+                <td th:text="${character.location != null ? character.location.name : 'Sin localización'}">Localización</td>
+                <td class="acciones">
+                    <a th:href="@{/characters/{id}(id=${character.id})}">Ver</a>
+                    <a th:href="@{/characters/edit/{id}(id=${character.id})}">Editar</a>
+                    <a th:href="@{/characters/delete/{id}(id=${character.id})}"
+                       onclick="return confirm('¿Quieres borrar este personaje?')">Borrar</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(characters)}">
+                <td colspan="6">No hay personajes que coincidan con la búsqueda.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>
