@@ -1,0 +1,6 @@
+com/example/plantillasbasicas/model/Pelicula.class
+com/example/plantillasbasicas/ServletInitializer.class
+com/example/plantillasbasicas/controller/HomeController.class
+com/example/plantillasbasicas/controller/InicializarController.class
+com/example/plantillasbasicas/controller/PeliculaController.class
+com/example/plantillasbasicas/PlantillasBasicasApplication.class
