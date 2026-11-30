@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/common :: head(${episode.id == null ? 'Añadir episodio | Rick & Morty' : 'Editar episodio | Rick & Morty'})}"></head>
+<body>
+<nav th:replace="~{menu :: menu('episodes')}"></nav>
+
+<main class="container">
+    <h1 th:text="${episode.id == null ? 'Añadir episodio' : 'Editar episodio'}">Episodio</h1>
+    <form th:action="${episode.id == null} ? @{/episodes/create} : @{/episodes/edit/{id}(id=${episode.id})}"
+          th:object="${episode}" method="post">
+        <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}">
+            <p th:each="error : ${#fields.allErrors()}" th:text="${error}"></p>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6">
+                <label for="name">Nombre</label>
+                <input id="name" class="form-control" type="text" th:field="*{name}" maxlength="255" required>
+                <span class="help-block" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="episodeCode">Código del episodio</label>
+                <input id="episodeCode" class="form-control" type="text" th:field="*{episodeCode}" maxlength="20" required>
+                <span class="help-block" th:if="${#fields.hasErrors('episodeCode')}" th:errors="*{episodeCode}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="airDate">Fecha de emisión</label>
+                <input id="airDate" class="form-control" type="date" th:field="*{airDate}" required>
+                <span class="help-block" th:if="${#fields.hasErrors('airDate')}" th:errors="*{airDate}"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <button class="btn btn-primary" type="submit"
+                    th:text="${episode.id == null ? 'Añadir episodio' : 'Guardar cambios'}">Guardar</button>
+            <a class="btn btn-default" th:href="@{/episodes}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

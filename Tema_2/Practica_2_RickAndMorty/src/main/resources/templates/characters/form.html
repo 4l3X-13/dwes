@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/common :: head(${character.id == null ? 'Crear personaje | Rick & Morty' : 'Editar personaje | Rick & Morty'})}"></head>
+<body>
+<nav th:replace="~{menu :: menu('characters')}"></nav>
+
+<main class="container">
+    <h1 th:text="${character.id == null ? 'Crear personaje' : 'Editar personaje'}">Personaje</h1>
+    <form th:action="${character.id == null} ? @{/characters/create} : @{/characters/edit/{id}(id=${character.id})}"
+          th:object="${character}" method="post">
+        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors() or #fields.hasAnyErrors()}">
+            <p th:each="error : ${#fields.allErrors()}" th:text="${error}"></p>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-sm-6">
+                <label for="name">Nombre <span aria-hidden="true">*</span></label>
+                <input id="name" class="form-control" type="text" th:field="*{name}" maxlength="255" required
+                       aria-describedby="name-error">
+                <span id="name-error" class="help-block" th:if="${#fields.hasErrors('name')}"
+                      th:errors="*{name}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="status">Estado</label>
+                <input id="status" class="form-control" type="text" th:field="*{status}" maxlength="50" required>
+                <span class="help-block" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="species">Especie</label>
+                <input id="species" class="form-control" type="text" th:field="*{species}" maxlength="100" required>
+                <span class="help-block" th:if="${#fields.hasErrors('species')}" th:errors="*{species}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="type">Tipo</label>
+                <input id="type" class="form-control" type="text" th:field="*{type}" maxlength="100" required>
+                <span class="help-block" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="gender">Género</label>
+                <select id="gender" class="form-control" th:field="*{gender}" required>
+                    <option value="">Selecciona un género</option>
+                    <option th:each="gender : ${genders}" th:value="${gender}"
+                            th:text="${gender == T(daw2.dwes.morty1.model.Gender).Unknown ? 'Desconocido' : gender}"></option>
+                </select>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="locationId">Localización</label>
+                <select id="locationId" class="form-control" th:field="*{locationId}" required>
+                    <option value="">Selecciona una localización</option>
+                    <option th:each="location : ${locations}" th:value="${location.id}"
+                            th:text="${location.name}"></option>
+                </select>
+                <span class="help-block" th:if="${#fields.hasErrors('locationId')}" th:errors="*{locationId}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="episodeIds">Episodios</label>
+                <select id="episodeIds" class="form-control" th:field="*{episodeIds}" multiple size="6" required>
+                    <option th:each="episode : ${episodes}" th:value="${episode.id}"
+                            th:text="|${episode.episodeCode} - ${episode.name}|"></option>
+                </select>
+                <span class="help-block">Selecciona al menos un episodio. Mantén Ctrl (o Cmd) para elegir varios.</span>
+                <span class="help-block" th:if="${#fields.hasErrors('episodeIds')}" th:errors="*{episodeIds}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="image">URL de la imagen</label>
+                <input id="image" class="form-control" type="url" th:field="*{image}" maxlength="255">
+                <span class="help-block" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="weight">Peso (kg)</label>
+                <input id="weight" class="form-control" type="number" step="any" min="0.000001"
+                       max="999999.999999" th:field="*{weight}" required>
+                <span class="help-block" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="height">Altura (m)</label>
+                <input id="height" class="form-control" type="number" step="any" min="0.000001"
+                       max="999999.999999" th:field="*{height}" required>
+                <span class="help-block" th:if="${#fields.hasErrors('height')}" th:errors="*{height}"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <button class="btn btn-primary" type="submit"
+                    th:text="${character.id == null ? 'Crear personaje' : 'Guardar cambios'}">Guardar</button>
+            <a class="btn btn-default" th:href="@{/characters}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

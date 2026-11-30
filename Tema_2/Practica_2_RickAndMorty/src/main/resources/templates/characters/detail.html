@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/common :: head(${character.name + ' | Rick & Morty'})}"></head>
+<body>
+<nav th:replace="~{menu :: menu('characters')}"></nav>
+
+<main class="container">
+    <div class="clearfix">
+        <h1 th:text="${character.name}">Personaje</h1>
+        <div class="form-group">
+            <a class="btn btn-warning" th:href="@{/characters/edit/{id}(id=${character.id})}">Editar</a>
+            <a class="btn btn-default" th:href="@{/characters}">Volver al listado</a>
+        </div>
+    </div>
+
+    <section class="panel panel-default">
+        <div class="panel-body">
+            <p><strong>Estado:</strong> <span th:text="${character.status ?: 'Sin especificar'}"></span></p>
+            <p><strong>Especie:</strong> <span th:text="${character.species ?: 'Sin especificar'}"></span></p>
+            <p><strong>Género:</strong> <span th:text="${character.gender == null or character.gender.name() == 'Unknown' ? 'Desconocido' : character.gender}"></span></p>
+            <p><strong>Tipo:</strong> <span th:text="${character.type ?: 'Sin especificar'}"></span></p>
+            <p><strong>Peso:</strong> <span th:text="${character.weight == null ? 'Sin especificar' : character.weight + ' kg'}"></span></p>
+            <p><strong>Altura:</strong> <span th:text="${character.height == null ? 'Sin especificar' : character.height + ' m'}"></span></p>
+            <p>
+                <strong>Localización:</strong>
+                <a th:if="${character.location != null}" th:href="@{/locations/{id}(id=${character.location.id})}"
+                   th:text="${character.location.name}">Localización</a>
+                <span th:if="${character.location == null}">Sin asignar</span>
+            </p>
+            <img class="img-responsive img-thumbnail" width="360"
+                 th:src="${#strings.startsWith(character.image ?: '', 'https://rickandmortyapi.com/api/character/avatar/')} ? @{/characters/{id}/image(id=${character.id})} : (${#strings.isEmpty(character.image)} ? @{/images/character-placeholder.svg} : ${character.image})"
+                 th:alt="|Imagen de ${character.name}|"
+                 onerror="this.onerror=null;this.src='/images/character-placeholder.svg'">
+        </div>
+    </section>
+
+    <section class="panel panel-default">
+        <div class="panel-heading"><h2 class="panel-title">Episodios</h2></div>
+        <ul class="list-group" th:if="${not #lists.isEmpty(character.episodes)}">
+            <li class="list-group-item" th:each="episode : ${character.episodes}">
+                <a th:href="@{/episodes/{id}(id=${episode.id})}" th:text="${episode.name}">Episodio</a>
+                <span class="label label-info" th:text="${episode.episodeCode}">S01E01</span>
+            </li>
+        </ul>
+        <div class="panel-body" th:if="${#lists.isEmpty(character.episodes)}">
+            <em>Este personaje no tiene episodios asignados.</em>
+        </div>
+    </section>
+</main>
+</body>
+</html>

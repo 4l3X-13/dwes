@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/common :: head(${episode.name + ' | Rick & Morty'})}"></head>
+<body>
+<nav th:replace="~{menu :: menu('episodes')}"></nav>
+
+<main class="container">
+    <div class="clearfix">
+        <h1 th:text="${episode.name}">Episodio</h1>
+        <a class="btn btn-warning" th:href="@{/episodes/edit/{id}(id=${episode.id})}">Editar episodio</a>
+        <a class="btn btn-default" th:href="@{/episodes}">Volver al listado</a>
+    </div>
+    <section class="panel panel-default">
+        <div class="panel-body">
+            <p><strong>Fecha de emisión:</strong> <span th:text="${episode.airDate == null ? 'Sin especificar' : #temporals.format(episode.airDate, 'dd/MM/yyyy')}">Fecha</span></p>
+            <p><strong>Código:</strong> <span th:text="${episode.episodeCode}">S01E01</span></p>
+        </div>
+    </section>
+    <section class="panel panel-default">
+        <div class="panel-heading"><h2 class="panel-title">Personajes</h2></div>
+        <ul class="list-group" th:if="${not #lists.isEmpty(episode.characters)}">
+            <li class="list-group-item" th:each="character : ${episode.characters}">
+                <a th:href="@{/characters/{id}(id=${character.id})}" th:text="${character.name}">Personaje</a>
+                <span class="label label-default" th:text="${character.species ?: 'Especie desconocida'}">Especie</span>
+                <span class="label label-info" th:text="${character.status ?: 'Estado desconocido'}">Estado</span>
+            </li>
+        </ul>
+        <div class="panel-body" th:if="${#lists.isEmpty(episode.characters)}">
+            <em>Este episodio no tiene personajes asignados.</em>
+        </div>
+    </section>
+</main>
+</body>
+</html>

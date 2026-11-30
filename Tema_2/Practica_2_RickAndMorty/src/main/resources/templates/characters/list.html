@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/common :: head('Personajes | Rick & Morty')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('characters')}"></nav>
+
+<main class="container">
+    <h1>Personajes</h1>
+    <p><a class="btn btn-success" th:href="@{/characters/create}">Crear personaje</a></p>
+
+    <form class="panel panel-default" th:action="@{/characters}" th:object="${search}" method="post">
+        <div class="panel-body">
+            <div class="row">
+                <div class="form-group col-sm-5">
+                    <label for="search-name">Nombre del personaje</label>
+                    <input id="search-name" class="form-control" type="search" th:field="*{name}"
+                           placeholder="Buscar por nombre">
+                </div>
+                <div class="form-group col-sm-5">
+                    <label for="search-location">Nombre de la localización</label>
+                    <input id="search-location" class="form-control" type="search" th:field="*{locationName}"
+                           placeholder="Ej.: Pla">
+                </div>
+                <div class="form-group col-sm-2">
+                    <label>&nbsp;</label>
+                    <div>
+                        <button class="btn btn-primary" type="submit">Buscar</button>
+                        <a class="btn btn-default" th:href="@{/characters}">Limpiar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="table-responsive" th:if="${not #lists.isEmpty(characters)}">
+        <table class="table table-striped table-hover">
+            <thead>
+            <tr>
+                <th scope="col">Imagen</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Especie</th>
+                <th scope="col">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="character : ${characters}">
+                <td>
+                    <img class="img-circle" width="56" height="56"
+                         th:src="${#strings.startsWith(character.image ?: '', 'https://rickandmortyapi.com/api/character/avatar/')} ? @{/characters/{id}/image(id=${character.id})} : (${#strings.isEmpty(character.image)} ? @{/images/character-placeholder.svg} : ${character.image})"
+                         th:alt="|Imagen de ${character.name}|"
+                         onerror="this.onerror=null;this.src='/images/character-placeholder.svg'"
+                         loading="lazy" decoding="async">
+                </td>
+                <td th:text="${character.name}">Nombre</td>
+                <td th:text="${character.status ?: 'Sin especificar'}">Estado</td>
+                <td th:text="${character.species ?: 'Sin especificar'}">Especie</td>
+                <td>
+                    <div>
+                        <a class="btn btn-primary btn-sm" th:href="@{/characters/{id}(id=${character.id})}">Ver</a>
+                        <a class="btn btn-warning btn-sm" th:href="@{/characters/edit/{id}(id=${character.id})}">Editar</a>
+                        <form class="form-inline" th:action="@{/characters/delete/{id}(id=${character.id})}" method="post">
+                            <button class="btn btn-danger btn-sm" type="submit"
+                                    th:attr="aria-label=|Eliminar a ${character.name}|">Eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="alert alert-info" th:if="${#lists.isEmpty(characters)}">No hay personajes que coincidan con la búsqueda.</p>
+</main>
+</body>
+</html>

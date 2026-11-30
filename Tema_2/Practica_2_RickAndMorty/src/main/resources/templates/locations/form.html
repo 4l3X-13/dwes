@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/common :: head(${location.id == null ? 'Añadir localización | Rick & Morty' : 'Editar localización | Rick & Morty'})}"></head>
+<body>
+<nav th:replace="~{menu :: menu('locations')}"></nav>
+
+<main class="container">
+    <h1 th:text="${location.id == null ? 'Añadir localización' : 'Editar localización'}">Localización</h1>
+    <form th:action="${location.id == null} ? @{/locations/create} : @{/locations/edit/{id}(id=${location.id})}"
+          th:object="${location}" method="post">
+        <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}">
+            <p th:each="error : ${#fields.allErrors()}" th:text="${error}"></p>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6">
+                <label for="name">Nombre</label>
+                <input id="name" class="form-control" type="text" th:field="*{name}" maxlength="255" required>
+                <span class="help-block" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="type">Tipo</label>
+                <input id="type" class="form-control" type="text" th:field="*{type}" maxlength="255">
+                <span class="help-block" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></span>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="dimension">Dimensión</label>
+                <input id="dimension" class="form-control" type="text" th:field="*{dimension}" maxlength="255">
+                <span class="help-block" th:if="${#fields.hasErrors('dimension')}" th:errors="*{dimension}"></span>
+            </div>
+            <div class="form-group col-sm-12">
+                <label for="characterIds">Personajes de esta localización</label>
+                <select id="characterIds" class="form-control" th:field="*{characterIds}" multiple size="8">
+                    <option th:each="character : ${characters}" th:value="${character.id}"
+                            th:text="|${character.name} (${character.species ?: 'Especie desconocida'})|"></option>
+                </select>
+                <span class="help-block">Puedes seleccionar varios personajes. Mantén Ctrl (o Cmd) para elegir más de uno.</span>
+                <span class="help-block" th:if="${#fields.hasErrors('characterIds')}" th:errors="*{characterIds}"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <button class="btn btn-primary" type="submit"
+                    th:text="${location.id == null ? 'Añadir localización' : 'Guardar cambios'}">Guardar</button>
+            <a class="btn btn-default" th:href="@{/locations}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

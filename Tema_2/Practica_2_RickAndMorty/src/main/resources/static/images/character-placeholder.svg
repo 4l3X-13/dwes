@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+    <title id="title">Imagen de personaje no disponible</title>
+    <rect width="240" height="240" rx="24" fill="#e8f1ed"/>
+    <circle cx="120" cy="91" r="44" fill="#91b9a5"/>
+    <path d="M43 220c7-48 34-73 77-73s70 25 77 73" fill="#91b9a5"/>
+    <circle cx="104" cy="88" r="5" fill="#273b32"/>
+    <circle cx="136" cy="88" r="5" fill="#273b32"/>
+    <path d="M105 111q15 12 30 0" fill="none" stroke="#273b32" stroke-linecap="round" stroke-width="5"/>
+</svg>

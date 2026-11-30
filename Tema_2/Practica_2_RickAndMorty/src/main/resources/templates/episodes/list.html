@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/common :: head('Episodios | Rick & Morty')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('episodes')}"></nav>
+
+<main class="container">
+    <div class="clearfix">
+        <h1 class="pull-left">Episodios</h1>
+        <a class="btn btn-success pull-right" th:href="@{/episodes/create}">Añadir episodio</a>
+    </div>
+    <div class="table-responsive" th:if="${not #lists.isEmpty(episodes)}">
+        <table class="table table-striped table-hover">
+            <thead>
+            <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Fecha de emisión</th>
+                <th scope="col">Código</th>
+                <th scope="col">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="episode : ${episodes}">
+                <td th:text="${episode.name}">Episodio</td>
+                <td th:text="${episode.airDate == null ? 'Sin especificar' : #temporals.format(episode.airDate, 'dd/MM/yyyy')}">Fecha</td>
+                <td th:text="${episode.episodeCode}">S01E01</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" th:href="@{/episodes/{id}(id=${episode.id})}">Ver</a>
+                    <a class="btn btn-warning btn-sm" th:href="@{/episodes/edit/{id}(id=${episode.id})}">Editar</a>
+                    <form class="form-inline" th:action="@{/episodes/delete/{id}(id=${episode.id})}" method="post">
+                        <button class="btn btn-danger btn-sm" type="submit"
+                                th:attr="aria-label=|Eliminar el episodio ${episode.name}|">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="alert alert-info" th:if="${#lists.isEmpty(episodes)}">No hay episodios disponibles.</p>
+</main>
+</body>
+</html>

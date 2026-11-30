@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/common :: head('Rick & Morty | Inicio')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('home')}"></nav>
+
+<main class="container">
+    <section class="jumbotron text-center">
+        <h1>Bienvenido al multiverso de Rick y Morty</h1>
+        <p>Consulta personajes, episodios y localizaciones. Crea y edita personajes; los cambios se guardan en memoria mientras la aplicación está en ejecución.</p>
+        <div class="row">
+            <div class="col-sm-4">
+                <a class="btn btn-primary btn-lg btn-block" th:href="@{/characters}">
+                <h2>Personajes</h2>
+                </a>
+            </div>
+            <div class="col-sm-4">
+                <a class="btn btn-success btn-lg btn-block" th:href="@{/episodes}">
+                <h2>Episodios</h2>
+                </a>
+            </div>
+            <div class="col-sm-4">
+                <a class="btn btn-info btn-lg btn-block" th:href="@{/locations}">
+                <h2>Localizaciones</h2>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
